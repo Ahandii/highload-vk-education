@@ -403,23 +403,6 @@ flowchart TD
 
 ![Логическая схема БД](image.png)
 
-Буферы, журнал геотреков и файлы, которых нет на картинке:
-
-```mermaid
-flowchart LR
-    S["shipment"]
-    SD["scan_dedup<br/>idempotency_key<br/>shipment_id<br/>scan_date"]
-    OB["outbox<br/>id<br/>aggregate_id<br/>event_type<br/>payload<br/>published_at"]
-    WB["webhook_buffer<br/>partner_id<br/>shipment_id<br/>event_code<br/>payload<br/>attempts<br/>next_attempt_at"]
-    PH["photo<br/>shipment_id<br/>kind<br/>object_key"]
-    CT["courier_track<br/>courier_id<br/>ts<br/>lat, lon<br/>speed"]
-
-    SD -->|shipment_id| S
-    OB -->|aggregate_id| S
-    WB -->|shipment_id| S
-    PH -->|shipment_id| S
-```
-
 ### 5.2. Описание таблиц
 
 | Таблица | Назначение |
@@ -1075,10 +1058,7 @@ Status Worker меняет `shipment.status` в PostgreSQL и должен со�
 
 ### 10.1. Внешние интеграции
 
-Эта схема отвечает на вопрос: **кто снаружи общается с системой и через какую дверь входит.** 
-
 ![Внешние интеграции](docs/scheme-external.png)
-
 
 
 | Внешний участник | Вход | Что делает | Проверка | Пик, RPS |
